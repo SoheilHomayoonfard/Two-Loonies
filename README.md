@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Two Loonies
 
-## Getting Started
+A personal expense and household income tracker for two people. One Next.js app, with the database in Supabase.
 
-First, run the development server:
+## Stack
+
+- Next.js 16.5 (App Router). Route protection lives in `proxy.ts`. Next.js 16 renamed `middleware.ts` to `proxy.ts` and runs that file on the Node.js runtime. `jose` works there, so there is no Edge workaround.
+- Supabase Postgres, accessed only on the server with the service role key.
+- Passcode auth: a 6-digit code, a 90-day httpOnly JWT cookie, and a signed-cookie lockout after 5 failures (15 minutes).
+- Tailwind CSS, shadcn/ui, Recharts.
+
+Currency is CAD, shown with a plain `$`. This was checked with the installed Node runtime: `formatCurrency(29.4)` is `$29.40` and `formatCurrency(1200)` is `$1,200.00`. Dates use `America/Toronto`.
+
+## Setup
+
+1. Create a Supabase project.
+2. Open the SQL editor and run [`supabase/schema.sql`](supabase/schema.sql). That file is the expense and income schema, plus a `categories` table so the five defaults (Groceries, Dining, Transport, Household, Other) can be extended in the app. Row level security is on, and there are no public policies.
+3. Copy the project URL and the **service role** key. Do not put the service role key in any `NEXT_PUBLIC_` variable.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env.local
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Variable | Notes |
+| --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | Public project URL. This is the only value the browser may see, and the app does not use it in client components. |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server only. |
+| `ME_PASSCODE` | 6 digits. |
+| `SPOUSE_PASSCODE` | 6 digits, different from `ME_PASSCODE`. |
+| `SESSION_SECRET` | At least 32 random characters. |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Local run
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+pnpm install
+pnpm dev
+```
 
-## Learn More
+Open http://localhost:3000 and sign in. The app shell has Expenses, Overview, and Income.
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+pnpm test
+pnpm lint
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Vercel
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Create a project from this repo. Set the same five environment variables for Production (and Preview, if you use it). The framework preset is Next.js. `pnpm` is the package manager (`packageManager` is set in `package.json`).
 
-## Deploy on Vercel
+After deploy, install it from the browser: Add to Home Screen on iOS, or Install on desktop. The installed app is online-only. There is no service worker.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## How the app behaves
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Both people see and can edit every expense and income row.
+- Logging an expense is Quick Add: a bottom sheet on a phone, a dialog on a wider screen. Picking a past item fills its latest category and store.
+- Categories can be added from the expense form or the Categories button. Each category keeps one of the preset colors.
+- Overview can count all income, or paychecks only. If the previous month has no spending, the change reads “No prior month”.
+- Deleting asks for confirmation, then removes the row.
+- Income defaults to the person who signed in. Soheil starts on Paycheck. Rabi starts on Fund. Combined uses the signed-in person.
+- The header has a light/dark toggle. The choice is saved in the browser.

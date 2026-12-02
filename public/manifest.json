@@ -1,0 +1,20 @@
+{
+  "name": "Two Loonies",
+  "short_name": "Two Loonies",
+  "start_url": "/expenses",
+  "display": "standalone",
+  "background_color": "#f7f4ec",
+  "theme_color": "#6f5324",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
