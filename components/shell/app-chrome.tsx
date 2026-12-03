@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { PieChart, Plus, Receipt, Wallet } from "lucide-react";
+import { LogOut, PieChart, Plus, Receipt, Wallet } from "lucide-react";
 import { logout } from "@/actions/auth";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { personLabel } from "@/lib/income-display";
@@ -32,14 +32,20 @@ export function AppChrome({
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col">
       <header className="sticky top-0 z-30 border-b bg-background/95 px-4 backdrop-blur">
-        <div className="flex min-h-[56px] items-center justify-between gap-3">
+        <div className="relative flex min-h-[56px] items-center justify-between gap-3">
           <p className="font-semibold tracking-tight">Two Loonies</p>
-          <div className="flex items-center gap-1">
+          <img
+            src="/icon.png"
+            alt=""
+            className="pointer-events-none absolute top-1/2 left-1/2 size-10 -translate-x-1/2 -translate-y-1/2 rounded-lg object-cover"
+          />
+          <div className="flex items-center">
             <ThemeToggle />
-            <span className="px-2 text-sm text-muted-foreground">{personLabel(role)}</span>
+            <span className="px-1 text-sm text-muted-foreground sm:px-2">{personLabel(role)}</span>
             <form action={logout}>
-              <Button type="submit" variant="ghost" className="min-h-[44px]">
-                Log out
+              <Button type="submit" variant="ghost" className="min-h-[44px] px-2" aria-label="Log out">
+                <LogOut className="sm:hidden" />
+                <span className="hidden sm:inline">Log out</span>
               </Button>
             </form>
           </div>

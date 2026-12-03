@@ -82,9 +82,11 @@ export function LoginForm() {
     >
       <input type="hidden" name="passcode" value={digits} />
       <div className="flex flex-col items-center gap-5 text-center">
-        <span className="flex size-16 items-center justify-center rounded-[22px] bg-gold text-2xl font-semibold text-[#3a2a14] shadow-sm">
-          $
-        </span>
+        <img
+          src="/icon.png"
+          alt=""
+          className="size-60 rounded-[22px] object-cover shadow-none"
+        />
         <div className="flex flex-col items-center gap-3">
           <h1 className="text-[28px] font-semibold tracking-tight">Two Loonies</h1>
           <p className="text-[17px]">Enter Passcode</p>
