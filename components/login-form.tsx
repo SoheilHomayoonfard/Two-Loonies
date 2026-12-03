@@ -85,7 +85,7 @@ export function LoginForm() {
         <img
           src="/icon.png"
           alt=""
-          className="size-60 rounded-[22px] object-cover shadow-none"
+          className="size-40 rounded-[22px] object-cover shadow-none"
         />
         <div className="flex flex-col items-center gap-3">
           <h1 className="text-[28px] font-semibold tracking-tight">Two Loonies</h1>
